@@ -1,0 +1,7 @@
+const {chromium}=require('playwright');
+const {spawn}=require('node:child_process');
+const assert=require('node:assert/strict');
+(async()=>{const server=spawn('python',['-m','uvicorn','multicrop.api:app','--host','127.0.0.1','--port','8765'],{stdio:'ignore'});let browser;try{
+for(let i=0;i<60;i++){try{if((await fetch('http://127.0.0.1:8765')).ok)break}catch{}await new Promise(r=>setTimeout(r,150))}
+browser=await chromium.launch({headless:true,executablePath:process.env.CHROME_PATH||undefined});for(const width of [1280,390]){const page=await browser.newPage({viewport:{width,height:800}});const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto('http://127.0.0.1:8765');const output=new Set();for(const [v,name] of [['pear','배'],['grape','포도'],['onion','양파']]){await page.getByLabel('작물').selectOption(v);await page.getByRole('button',{name:'참고 수확량 계산'}).click();await page.locator('#result p').first().getByText(name+' · 1,000㎡',{exact:true}).waitFor();output.add(await page.locator('#result strong').innerText())}assert.equal(output.size,3);assert.deepEqual(errors,[]);assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);await page.close();console.log('PASS '+width+' three crops, distinct outputs, no page errors or horizontal overflow')}
+}finally{await browser?.close();server.kill()}})().catch(e=>{console.error(e);process.exitCode=1});

@@ -1,0 +1,149 @@
+{
+  "pear": {
+    "cases": 5,
+    "mae_kg_10a": 388.92,
+    "naive_mae_kg_10a": 474.44,
+    "selected_mae_kg_10a": 461.21,
+    "final_model": "moving_average",
+    "predictions": [
+      {
+        "year": 2020,
+        "actual": 1477.7777777777778,
+        "moving_average": 2152.727272727273,
+        "naive": 2010.0000000000002,
+        "selected": "moving_average",
+        "selected_estimate": 2152.727272727273
+      },
+      {
+        "year": 2021,
+        "actual": 2100.0,
+        "moving_average": 1839.2592592592594,
+        "naive": 1477.7777777777778,
+        "selected": "naive",
+        "selected_estimate": 1477.7777777777778
+      },
+      {
+        "year": 2022,
+        "actual": 2510.0,
+        "moving_average": 1862.5925925925926,
+        "naive": 2100.0,
+        "selected": "moving_average",
+        "selected_estimate": 1862.5925925925926
+      },
+      {
+        "year": 2023,
+        "actual": 1839.9999999999998,
+        "moving_average": 2029.2592592592594,
+        "naive": 2510.0,
+        "selected": "moving_average",
+        "selected_estimate": 2029.2592592592594
+      },
+      {
+        "year": 2024,
+        "actual": 1977.7777777777778,
+        "moving_average": 2150.0,
+        "naive": 1839.9999999999998,
+        "selected": "moving_average",
+        "selected_estimate": 2150.0
+      }
+    ]
+  },
+  "grape": {
+    "cases": 5,
+    "mae_kg_10a": 59.66,
+    "naive_mae_kg_10a": 45.54,
+    "selected_mae_kg_10a": 45.54,
+    "final_model": "naive",
+    "predictions": [
+      {
+        "year": 2020,
+        "actual": 1276.923076923077,
+        "moving_average": 1361.5384615384614,
+        "naive": 1276.923076923077,
+        "selected": "naive",
+        "selected_estimate": 1276.923076923077
+      },
+      {
+        "year": 2021,
+        "actual": 1292.3076923076924,
+        "moving_average": 1300.0,
+        "naive": 1276.923076923077,
+        "selected": "naive",
+        "selected_estimate": 1276.923076923077
+      },
+      {
+        "year": 2022,
+        "actual": 1260.0,
+        "moving_average": 1282.051282051282,
+        "naive": 1292.3076923076924,
+        "selected": "naive",
+        "selected_estimate": 1292.3076923076924
+      },
+      {
+        "year": 2023,
+        "actual": 1306.6666666666667,
+        "moving_average": 1276.4102564102564,
+        "naive": 1260.0,
+        "selected": "naive",
+        "selected_estimate": 1260.0
+      },
+      {
+        "year": 2024,
+        "actual": 1440.0,
+        "moving_average": 1286.3247863247864,
+        "naive": 1306.6666666666667,
+        "selected": "naive",
+        "selected_estimate": 1306.6666666666667
+      }
+    ]
+  },
+  "onion": {
+    "cases": 5,
+    "mae_kg_10a": 1336.42,
+    "naive_mae_kg_10a": 919.82,
+    "selected_mae_kg_10a": 1115.16,
+    "final_model": "naive",
+    "predictions": [
+      {
+        "year": 2020,
+        "actual": 7786.666666666666,
+        "moving_average": 6273.333333333333,
+        "naive": 7250.0,
+        "selected": "moving_average",
+        "selected_estimate": 6273.333333333333
+      },
+      {
+        "year": 2021,
+        "actual": 8761.111111111111,
+        "moving_average": 6962.222222222222,
+        "naive": 7786.666666666666,
+        "selected": "naive",
+        "selected_estimate": 7786.666666666666
+      },
+      {
+        "year": 2022,
+        "actual": 6644.444444444444,
+        "moving_average": 7932.592592592592,
+        "naive": 8761.111111111111,
+        "selected": "naive",
+        "selected_estimate": 8761.111111111111
+      },
+      {
+        "year": 2023,
+        "actual": 6900.0,
+        "moving_average": 7730.740740740741,
+        "naive": 6644.444444444444,
+        "selected": "naive",
+        "selected_estimate": 6644.444444444444
+      },
+      {
+        "year": 2024,
+        "actual": 6184.21052631579,
+        "moving_average": 7435.185185185185,
+        "naive": 6900.0,
+        "selected": "naive",
+        "selected_estimate": 6900.0
+      }
+    ]
+  }
+}
