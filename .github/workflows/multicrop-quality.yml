@@ -1,0 +1,26 @@
+name: Multicrop prediction quality
+on:
+  pull_request:
+    paths: ['multicrop/**','.github/workflows/multicrop-quality.yml','README.md']
+  push:
+    branches: [main]
+    paths: ['multicrop/**','.github/workflows/multicrop-quality.yml','README.md']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r multicrop/requirements.txt
+      - run: python -m unittest discover -s multicrop/tests -v
+      - run: python -m multicrop.forecast
+      - run: python -m multicrop.forecast > /tmp/multicrop-eval.json && diff -u multicrop/evaluation.json /tmp/multicrop-eval.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --prefix "$RUNNER_TEMP/multicrop" --no-save --package-lock=false playwright@1.58.2
+      - run: NODE_PATH="$RUNNER_TEMP/multicrop/node_modules" CHROME_PATH="$(command -v google-chrome)" node multicrop/browser-smoke.cjs
