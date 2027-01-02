@@ -22,3 +22,13 @@
 `python -m multicrop.forecast` ([실험 원자료](evaluation.json))
 `python -m uvicorn multicrop.api:app --host 127.0.0.1 --port 8765` 후 http://127.0.0.1:8765
 API POST /api/v1/owner/ml/crop-estimates (별도 로컬 데모; 인증·DB·예약 연동 없음, 공개 운영 금지). 예시 `{"crop":"pear","area_m2":1000}`.
+
+## V2 — 농가별 수확량 및 네 작물 외관 분류
+
+- 사과 전국 통계 10행을 추가(2015–2024, 총 40행). 사과 순차 백테스트 5개 MAE 157.57 kg/10a(전년값 258.86). 해당 값은 **전국** 통계 검증이며 농가별 정확도가 아니다.
+- 농가별 수확량 API: 동일 농가·품종·관측 기간의 연도별 면적과 실제 수확량을 입력한다. 5개 완료 연도 미만은 추정 보류, 10개 이상 및 기상 변수 3개가 모두 있는 경우 Ridge 후보와 최근 3년 중앙값을 비교한다. 시계열 순차 검증, 미래/중복 입력 차단, 면적 환산, 과거 최대 오차 범위를 지원한다. 기상값은 목표 시점까지 관측한 값과 동일한 기간의 과거 관측치만 사용해야 한다. 농가 이력은 저장하지 않으며 서로 다른 농가·품종 혼합을 서버가 자동 식별할 수 없다.
+- 이미지 분류: JPEG/PNG 제한, 5MB·1200만 픽셀 제한, EXIF 방향 보정, 명암 및 텍스처 특징, 작물별 독립 Logistic Regression. 라벨은 정상 외관/결함 의심/판독 보류. 실제 라벨 사진 학습·검증 모델만 기준 충족 시 분류하며, 모델이 없다면 반드시 보류한다. 식품 안전, 식용 여부, 공식 상품 등급을 판단하지 않는다.
+- 학습: `python -m multicrop.train_quality manifest.csv model-dir --source-kind real_labeled_images`. CSV: crop,label,group_id,path (동일 실물 촬영본은 동일 group_id). 정확·지각 해시 중복 차단, 그룹별 학습/검증/테스트 분리, macro F1·클래스별 recall·confusion matrix·보류율·수락 정확도 기록. 모델 파일은 검증 후 운영자만 배치한다. 사용자 제공 학습 자료의 출처·라벨 정확성은 운영자가 별도 확인해야 한다.
+- 공개 자료 후보: [농촌진흥청 노지 스마트농업 데이터](https://www.data.go.kr/data/15126334/fileData.do) / [AgML 공개 이미지](https://huggingface.co/datasets/Project-AgML/fresh_rotten_fruit_classification) / [AIHub 농산물 품질 이미지](https://www.aihub.or.kr/). AgML은 사과·포도만 해당하며 실물 ID가 없으므로 독립 농가 평가로 간주하지 않는다. 실제 농가별 연속 이력과 네 작물 품질 라벨 모델은 아직 확보되지 않았다.
+- 테스트: 로컬 자동화 28개 통과(기존 15 + 신규 13). 네 작물 API, 가상 농가 이력, 합성 이미지 학습, 잘못된 입력, 품질 보류 검증. 합성 이미지 성능을 현장 정확도로 주장하지 않으며, 운영용 분류 모델은 배포하지 않는다.
+- 데모 `/advanced`; POST `/api/v1/owner/ml/farm-estimates`, `/api/v1/owner/ml/image-quality`. 기존 팀 모델과 운영 사이트는 변경하지 않았다.

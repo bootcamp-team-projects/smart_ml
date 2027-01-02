@@ -1,4 +1,53 @@
 {
+  "apple": {
+    "cases": 5,
+    "mae_kg_10a": 157.57,
+    "naive_mae_kg_10a": 258.86,
+    "selected_mae_kg_10a": 157.57,
+    "final_model": "moving_average",
+    "predictions": [
+      {
+        "year": 2020,
+        "actual": 1318.75,
+        "moving_average": 1554.5157456922163,
+        "naive": 1621.212121212121,
+        "selected": "moving_average",
+        "selected_estimate": 1554.5157456922163
+      },
+      {
+        "year": 2021,
+        "actual": 1517.6470588235293,
+        "moving_average": 1459.7853535353536,
+        "naive": 1318.75,
+        "selected": "moving_average",
+        "selected_estimate": 1459.7853535353536
+      },
+      {
+        "year": 2022,
+        "actual": 1617.142857142857,
+        "moving_average": 1485.86972667855,
+        "naive": 1517.6470588235293,
+        "selected": "moving_average",
+        "selected_estimate": 1485.86972667855
+      },
+      {
+        "year": 2023,
+        "actual": 1158.8235294117646,
+        "moving_average": 1484.5133053221289,
+        "naive": 1617.142857142857,
+        "selected": "moving_average",
+        "selected_estimate": 1484.5133053221289
+      },
+      {
+        "year": 2024,
+        "actual": 1393.939393939394,
+        "moving_average": 1431.204481792717,
+        "naive": 1158.8235294117646,
+        "selected": "moving_average",
+        "selected_estimate": 1431.204481792717
+      }
+    ]
+  },
   "pear": {
     "cases": 5,
     "mae_kg_10a": 388.92,
