@@ -32,3 +32,6 @@ API POST /api/v1/owner/ml/crop-estimates (별도 로컬 데모; 인증·DB·예�
 - 공개 자료 후보: [농촌진흥청 노지 스마트농업 데이터](https://www.data.go.kr/data/15126334/fileData.do) / [AgML 공개 이미지](https://huggingface.co/datasets/Project-AgML/fresh_rotten_fruit_classification) / [AIHub 농산물 품질 이미지](https://www.aihub.or.kr/). AgML은 사과·포도만 해당하며 실물 ID가 없으므로 독립 농가 평가로 간주하지 않는다. 실제 농가별 연속 이력과 네 작물 품질 라벨 모델은 아직 확보되지 않았다.
 - 테스트: 로컬 자동화 28개 통과(기존 15 + 신규 13). 네 작물 API, 가상 농가 이력, 합성 이미지 학습, 잘못된 입력, 품질 보류 검증. 합성 이미지 성능을 현장 정확도로 주장하지 않으며, 운영용 분류 모델은 배포하지 않는다.
 - 데모 `/advanced`; POST `/api/v1/owner/ml/farm-estimates`, `/api/v1/owner/ml/image-quality`. 기존 팀 모델과 운영 사이트는 변경하지 않았다.
+
+### 실제 공개 사진 탐색 실험 (2027-01-02)
+[GitHub Actions 실행 53263863832](https://github.com/bootcamp-team-projects/smart_ml/actions/runs/53263863832): AgML CC BY 4.0 원본 사진 100장(사과·포도 각각 정상 25장/부패 25장); 품질 모델별 학습 30, 검증 10, 테스트 10. 사과·포도 모두 macro F1 1.0, 테스트 10/10, 수락율 100%. 사과 혼동행렬 [[6,0],[0,4]], 포도 [[4,0],[0,6]]. 표본이 작고 실물 ID가 없으므로 해시 중복 제거만으로 독립 농가 성능이나 실물 중복 배제를 보장하지 않는다. 배·양파는 해당 소스에 라벨 없음(0장), 평가하지 못했다. 모델 가중치는 저장소나 운영 서비스에 배포하지 않았다. 농가 연속 실측 이력 검증도 미완료다. 동일 실행에서 단위·API 28/28, 전국 통계 결과 재현 일치, Chromium 1280/390px 브라우저 검사 통과.
