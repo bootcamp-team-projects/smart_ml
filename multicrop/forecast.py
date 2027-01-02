@@ -4,9 +4,10 @@ import math
 from pathlib import Path
 from statistics import mean
 
-CROPS = {"pear": "배", "grape": "포도", "onion": "양파"}
+CROPS = {"apple": "사과", "pear": "배", "grape": "포도", "onion": "양파"}
 DATA = Path(__file__).with_name("data.csv")
 SOURCES = {
+    "apple": "https://nihhs.go.kr/farmer/statistics/statistics.do?t_cd=0203",
     "pear": "https://nihhs.go.kr/farmer/statistics/statistics.do?t_cd=0203",
     "grape": "https://nihhs.go.kr/farmer/statistics/statistics.do?t_cd=0203",
     "onion": "https://nihhs.go.kr/farmer/statistics/statistics.do?t_cd=0202",
